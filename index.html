@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hub de Conhecimento - Segurança da Informação</title>
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
     <style>
         /* General Styles */
         body {
@@ -13,6 +14,11 @@
             background: linear-gradient(180deg, #0a192f, #020c1b);
             color: #e6f1ff;
             overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
         }
         a {
             text-decoration: none;
@@ -63,7 +69,8 @@
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
+            gap: 2rem;
+            padding: 1rem;
         }
         .card {
             background: #112240;
@@ -72,10 +79,9 @@
             text-align: center;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
-        .card svg {
-            width: 50px;
-            height: 50px;
-            fill: #64ffda;
+        .card svg, .card i {
+            font-size: 2.5rem;
+            color: #64ffda;
             margin-bottom: 1rem;
         }
         .card button {
@@ -157,6 +163,79 @@
             background: #dc3545;
             color: #fff;
         }
+
+        /* Nova Seção Educacional */
+        #educacao {
+            padding: 2rem;
+            background: #0a192f;
+            color: #e6f1ff;
+        }
+        #educacao h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #64ffda;
+        }
+        .educacao-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        article {
+            background: #112240;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        article h3 {
+            color: #64ffda;
+            margin-bottom: 1rem;
+        }
+        article p {
+            line-height: 1.6;
+        }
+
+        /* Nova Seção: Tipos de Ameaças */
+        #tipos-ameacas {
+            padding: 2rem;
+            background: #0a192f;
+            color: #e6f1ff;
+        }
+        #tipos-ameacas h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #64ffda;
+        }
+        .ameacas-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        article {
+            background: #112240;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        article h3 {
+            color: #64ffda;
+            margin-bottom: 1rem;
+        }
+        article p {
+            line-height: 1.6;
+        }
+
+        /* Ajustes para Telas Maiores */
+        @media (min-width: 1024px) {
+            #inicio h1 {
+                font-size: 4rem;
+            }
+            #inicio p {
+                font-size: 1.5rem;
+            }
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
     </style>
 </head>
 <body>
@@ -172,17 +251,17 @@
         <h2>Base de Conhecimento: Explore para se Proteger</h2>
         <div class="grid">
             <div class="card">
-                <svg><!-- Ícone 1 --></svg>
+                <i class="fas fa-shield-alt"></i>
                 <h3>Pilares da Segurança</h3>
                 <button data-modal="modal1">Saiba Mais</button>
             </div>
             <div class="card">
-                <svg><!-- Ícone 2 --></svg>
+                <i class="fas fa-bug"></i>
                 <h3>Ameaças Comuns</h3>
                 <button data-modal="modal2">Saiba Mais</button>
             </div>
             <div class="card">
-                <svg><!-- Ícone 3 --></svg>
+                <i class="fas fa-user-lock"></i>
                 <h3>Boas Práticas</h3>
                 <button data-modal="modal3">Saiba Mais</button>
             </div>
@@ -226,6 +305,85 @@
                 </div>
                 <div class="feedback"></div>
             </div>
+
+            <div class="question" data-question="2">
+                <h3>Qual das seguintes práticas é mais segura para proteger suas informações?</h3>
+                <div class="options">
+                    <button data-correct="false">Usar a mesma senha para todos os sites</button>
+                    <button data-correct="true">Usar senhas únicas e fortes</button>
+                    <button data-correct="false">Anotar senhas em um papel</button>
+                    <button data-correct="false">Compartilhar senhas com colegas</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="question" data-question="3">
+                <h3>O que é um exemplo de engenharia social?</h3>
+                <div class="options">
+                    <button data-correct="true">Um e-mail falso pedindo informações confidenciais</button>
+                    <button data-correct="false">Um vírus infectando seu computador</button>
+                    <button data-correct="false">Um firewall bloqueando acessos</button>
+                    <button data-correct="false">Um backup de dados</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="question" data-question="4">
+                <h3>Qual é o objetivo principal de um firewall?</h3>
+                <div class="options">
+                    <button data-correct="false">Armazenar senhas</button>
+                    <button data-correct="true">Proteger a rede contra acessos não autorizados</button>
+                    <button data-correct="false">Detectar vírus</button>
+                    <button data-correct="false">Realizar backups</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nova Seção Educacional -->
+    <section id="educacao">
+        <h2>Conceitos Fundamentais de Segurança da Informação</h2>
+        <div class="educacao-container">
+            <article>
+                <h3>Engenharia Social</h3>
+                <p>Engenharia social é uma técnica usada por atacantes para manipular pessoas a divulgarem informações confidenciais. Exemplos incluem phishing, pretexting e baiting.</p>
+            </article>
+            <article>
+                <h3>Ameaças por Software</h3>
+                <p>Malware, ransomware e spyware são exemplos de ameaças que podem comprometer sistemas e roubar dados sensíveis.</p>
+            </article>
+            <article>
+                <h3>Invasões Físicas</h3>
+                <p>Invasões físicas envolvem o acesso não autorizado a locais seguros, como servidores ou estações de trabalho, para roubo ou sabotagem.</p>
+            </article>
+            <article>
+                <h3>Ativos de Segurança</h3>
+                <p>Ativos de segurança incluem senhas, firewalls, antivírus e políticas de segurança que ajudam a proteger informações e sistemas.</p>
+            </article>
+            <article>
+                <h3>Pilares da Segurança</h3>
+                <p>Os pilares da segurança da informação são Confidencialidade, Integridade e Disponibilidade, que garantem proteção, precisão e acesso contínuo às informações.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Nova Seção: Tipos de Ameaças -->
+    <section id="tipos-ameacas">
+        <h2>Tipos de Ameaças</h2>
+        <div class="ameacas-container">
+            <article>
+                <h3>Ameaças Físicas</h3>
+                <p>Ameaças físicas incluem roubo de dispositivos, acesso não autorizado a locais seguros e sabotagem de equipamentos. Para evitar, mantenha locais seguros trancados e use sistemas de vigilância.</p>
+            </article>
+            <article>
+                <h3>Ameaças Digitais</h3>
+                <p>Ameaças digitais incluem malware, ransomware e ataques de phishing. Para se proteger, use antivírus, senhas fortes e evite clicar em links suspeitos.</p>
+            </article>
+            <article>
+                <h3>Engenharia Social</h3>
+                <p>Engenharia social é uma técnica usada para manipular pessoas a divulgarem informações confidenciais. Exemplos incluem e-mails falsos e ligações fraudulentas. Sempre verifique a autenticidade de solicitações.</p>
+            </article>
         </div>
     </section>
 
